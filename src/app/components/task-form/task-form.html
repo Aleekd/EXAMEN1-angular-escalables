@@ -1,0 +1,21 @@
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+  <input type="text" formControlName="title" placeholder="Nombre de la tarea">
+  
+  @if (taskForm.get('title')?.invalid && taskForm.get('title')?.touched) {
+    <div style="color: red;">
+      El nombre de la tarea es requerido.
+    </div>
+  }
+
+  <select formControlName="priority">
+    <option value="Low">Low</option>
+    <option value="Medium">Medium</option>
+    <option value="High">High</option>
+  </select>
+
+  <label>
+    <input type="checkbox" formControlName="completed"> Completada
+  </label>
+
+  <button type="submit">Agregar tarea</button>
+</form>
